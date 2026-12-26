@@ -30,12 +30,12 @@ public final class PackSettingsSmokeTest {
         rejects(yaml, "unconfigured overlay URL rejected");
         var entries = new ArrayList<>(yaml.getMapList("packs"));
         ((Map<Object, Object>) entries.getLast()).put("url", "https://example.com/overlay.zip");
-        ((Map<Object, Object>) entries.getLast()).put("sha1", "a".repeat(40));
+        ((Map<Object, Object>) entries.getLast()).put("sha1", "0000000000000000000000000000000000000000");
         yaml.set("packs", entries);
         var settings = PackSettings.load(yaml);
-        check(settings.request().packs().size() == 5, "five valid packs");
+        check(settings.request().packs().size() == 6, "six valid packs");
         check(settings.request().packs().stream().map(p -> settings.names().get(p.id())).toList()
-            .equals(java.util.List.of("true-ending","dungeons-and-taverns","withers-wrath","incendium","compatibility")),
+            .equals(java.util.List.of("true-ending","dungeons-and-taverns","withers-wrath","incendium","from-the-fog","compatibility")),
             "ordered packs; compatibility last");
         check(settings.request().replace(), "replace stale server stack");
         check(!settings.request().required(), "optional request");
@@ -43,10 +43,10 @@ public final class PackSettingsSmokeTest {
         check(settings.request().packs().equals(PackSettings.load(yaml).request().packs()), "deterministic UUIDs");
         yaml.set("required", true);
         check(PackSettings.load(yaml).request().required(), "required mode");
-        java.util.Collections.swap(entries, 3, 4);
+        java.util.Collections.swap(entries, 4, 5);
         yaml.set("packs", entries);
         rejects(yaml, "wrong overlay priority rejected");
-        java.util.Collections.swap(entries, 3, 4);
+        java.util.Collections.swap(entries, 4, 5);
         ((Map<Object, Object>) entries.getLast()).put("sha1", "bad");
         yaml.set("packs", entries);
         rejects(yaml, "malformed hash rejected");

@@ -5,7 +5,7 @@ join-delay-ticks: 10
 prompt: 'Welcome to MouseSlam! Download our custom items, keys and boss resources?'
 
 # Listed LOWEST to HIGHEST priority. Compatibility must remain last.
-# Publisher URLs and hashes from Modrinth release metadata.
+# Verify publisher links against the local ZIP hashes before use.
 packs:
   - name: true-ending
     url: 'https://cdn.modrinth.com/data/ZltblCOt/versions/uTOUpxTI/true-ending-dragon-music-v1.zip'
@@ -19,6 +19,9 @@ packs:
   - name: incendium
     url: 'https://cdn.modrinth.com/data/q9hZRo4d/versions/XRBLdzUN/Incendium_RP_v6.0.0.zip'
     sha1: 'c11ff8d99619acf16c09d24c2f361b1e3fa98e3d'
+  - name: from-the-fog
+    url: 'https://cdn.modrinth.com/data/p1WH6sHr/versions/cYef6IaH/From-The-Fog-Data-Resource-Pack-26.4-v1.11.4.zip'
+    sha1: '798dc63d31148ee2ad60f4fe87112fe059024e0e'
   - name: compatibility
     url: 'https://example.invalid/MouseSlam_Compatibility_v1.0.zip'
-    sha1: 'REPLACE_WITH_SHA1'
+    sha1: 'REPLACE_WITH_OVERLAY_SHA1' # Calculate from your own authorized overlay.

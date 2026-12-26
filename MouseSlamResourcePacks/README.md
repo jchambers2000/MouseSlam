@@ -1,16 +1,22 @@
-# MouseSlamResourcePacks 1.0
+# MouseSlamResourcePacks 1.1
 
-AI-assisted Java 25 plugin for Paper 26.4.1 build 90. [Design and pack order](../docs/engineering.md) · [Project](../README.md)
+A small AI-assisted Java plugin for Paper 26.4.1 build 90 and JDK 25. It sends exactly six named resource packs through the public Adventure/Paper API after a configurable join delay, logs each client's response by pack UUID, and optionally requires acceptance. It neither hosts packs nor uses NMS. The compatibility overlay must be last (highest priority).
 
-## Build and configure
+## Build
 
-1. From this directory run bash build.sh or ./Build.ps1 with JDK 25. Keep the example config unchanged for PackSettingsSmokeTest. The tests use a synthetic overlay URL and digest, with no actual asset downloads.
-2. With the test server stopped, copy target/MouseSlamResourcePacks-1.0.jar into plugins. Start once to create the installed config and stop before editing it.
-3. Check the original publishers' asset permissions and current URLs. Provide your own authorized compatibility overlay. The project includes no third-party archives or overlay assets. Substitute the direct HTTPS URL and SHA-1 of the exact ZIP in the installed config. On Windows use `Get-FileHash -Algorithm SHA1 -LiteralPath .\overlay.zip`.
-4. Keep the five expected names. The final compatibility entry has highest priority. Set enabled to true and keep required false for optional acceptance. Avoid simultaneous resource-pack providers. Restart normally.
+Run `bash build.sh` (Linux) or `.\Build.ps1` (Windows PowerShell) with JDK 25 on PATH. Dependencies are pinned by SHA-256 in `dependencies.tsv`. Both scripts compile the actual v1.1 Java sources, run the settings smoke test, and package a source-built JAR in `target/`. The public layout is flat to match v1.0; the test supplies a dummy overlay URL and hash in memory. Neither test downloads resource packs. No third-party JARs are included in Git.
 
-## Validation
+## Install
 
-PackSettings validates the five labels, location syntax, digest shape and overlay position. It derives an ID from each label and digest. The listener maps each status event back to that label. Validation does not contact the hosts or inspect ZIP contents.
+1. Stop Paper cleanly and back up the server and old configuration. Remove the v1.0 JAR from the active plugin directory.
+2. Install the new JAR. Copy the six-entry example configuration into the generated plugin folder, replacing the old five-entry configuration.
+3. Review publisher URLs and compare actual downloaded archives with the configured SHA-1. Supply your own authorized compatibility ZIP URL and digest. The public example deliberately defaults to disabled and optional. Set `enabled: true` only after configuring it; existing configuration is not overwritten automatically.
+4. Restart and check the six-pack readiness message. Use one sender only; the request replaces the old server pack stack. Join with a clean Java client and inspect the six individual status events.
 
-Connect with no local copies. Accept the prompt and look for five SUCCESSFULLY_LOADED events. Verify representative item models and effects in game. Rejoin with downloads declined and confirm optional access. Replace one test archive and its digest together to check cache refresh. If delivery fails, compare the downloaded bytes with the configured hash before changing load order.
+See [From The Fog integration](../docs/from-the-fog.md) for the sixth pack, server-only guard, command conflicts and test record.
+
+## Evidence and limitations
+
+The deployed 1.1 archive was assembled from the Java 25 v1.0 listener with two count strings changed and PackSettings compiled with Java 21 against local API signature fixtures. External call descriptors were checked against the earlier Paper build; no fixtures were bundled. An offline fixture checked order, stable IDs, optional acceptance, delay, overlay priority and rejection of the old five-pack config. The operator's Windows startup log on December 25, 2026 confirms v1.1 enabled on build 90, with six packs and optional acceptance. The operator subsequently confirmed successful loads and a vanilla launcher check. That is evidence for the deployed binary, not a new compilation of this public edition. A complete Java 25 build using the pinned dependencies and the adapted public smoke test is still pending. Mandatory-mode decline/failure and each individual item/encounter effect remain unverified.
+
+The public Java runtime source is taken from the recovered 1.1 source archive; build scripts are adapted to the repository's existing flat layout. The private overlay digest and URL are excluded; only publisher links and their expected hashes are retained. Do not redistribute the original overlay or third-party assets without permission.

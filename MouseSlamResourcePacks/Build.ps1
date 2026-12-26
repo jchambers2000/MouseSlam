@@ -33,7 +33,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed.' }
 & java -cp "$main;$test;$cp" com.mouseslam.resourcepacks.PackSettingsSmokeTest config.yml
 if ($LASTEXITCODE -ne 0) { throw 'Smoke test failed.' }
 Copy-Item -LiteralPath @('plugin.yml','config.yml') -Destination $main -Force
-$out = Join-Path $PSScriptRoot 'target/MouseSlamResourcePacks-1.0.jar'
+$out = Join-Path $PSScriptRoot 'target/MouseSlamResourcePacks-1.1.jar'
 & jar --create --file $out -C $main .
 if ($LASTEXITCODE -ne 0) { throw 'JAR packaging failed.' }
 Get-FileHash -LiteralPath $out -Algorithm SHA256

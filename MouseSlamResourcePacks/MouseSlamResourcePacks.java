@@ -30,7 +30,7 @@ public final class MouseSlamResourcePacks extends JavaPlugin implements Listener
             names = settings.names();
             request = settings.request();
             getServer().getPluginManager().registerEvents(this, this);
-            getLogger().info("Ready to send 5 packs in low-to-high priority order; required=" + required);
+            getLogger().info("Ready to send 6 packs in low-to-high priority order; required=" + required);
         } catch (IllegalArgumentException ex) {
             request = null;
             getLogger().severe("Invalid configuration; no resource packs will be sent: " + ex.getMessage());
@@ -44,7 +44,7 @@ public final class MouseSlamResourcePacks extends JavaPlugin implements Listener
             if (!player.isOnline()) return;
             try {
                 player.sendResourcePacks(request);
-                getLogger().info("Sent all 5 resource packs to " + player.getName());
+                getLogger().info("Sent all 6 resource packs to " + player.getName());
             } catch (RuntimeException ex) {
                 getLogger().log(java.util.logging.Level.WARNING, "Could not send resource packs to " + player.getName(), ex);
             }

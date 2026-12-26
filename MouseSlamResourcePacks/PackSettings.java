@@ -21,7 +21,7 @@ record PackSettings(ResourcePackRequest request, Map<UUID, String> names, long d
         long delay = config.getLong("join-delay-ticks", 10L);
         if (delay < 1 || delay > 1200) throw new IllegalArgumentException("join-delay-ticks must be 1..1200");
         var entries = config.getMapList("packs");
-        if (entries.size() != 5) throw new IllegalArgumentException("Exactly five pack entries are expected.");
+        if (entries.size() != 6) throw new IllegalArgumentException("Exactly six pack entries are expected.");
         List<ResourcePackInfo> packs = new ArrayList<>();
         Map<UUID, String> identities = new HashMap<>();
         Set<String> labels = new HashSet<>();
@@ -45,8 +45,8 @@ record PackSettings(ResourcePackRequest request, Map<UUID, String> names, long d
             packs.add(ResourcePackInfo.resourcePackInfo(id, url, sha1));
             last = name;
         }
-        if (!last.equals("compatibility") || !labels.equals(Set.of("true-ending", "dungeons-and-taverns", "withers-wrath", "incendium", "compatibility")))
-            throw new IllegalArgumentException("Use the five documented pack names and place compatibility last.");
+        if (!last.equals("compatibility") || !labels.equals(Set.of("true-ending", "dungeons-and-taverns", "withers-wrath", "incendium", "from-the-fog", "compatibility")))
+            throw new IllegalArgumentException("Use the six documented pack names and place compatibility last.");
         Map<UUID, String> names = Map.copyOf(identities);
         ResourcePackRequest request = ResourcePackRequest.resourcePackRequest()
                 .packs(packs)

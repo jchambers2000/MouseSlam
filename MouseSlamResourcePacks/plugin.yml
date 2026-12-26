@@ -1,5 +1,5 @@
 name: MouseSlamResourcePacks
-version: '1.0'
+version: '1.1'
 main: com.mouseslam.resourcepacks.MouseSlamResourcePacks
 api-version: '26.4.1'
 description: Sends the MouseSlam resource pack stack using Paper's public API.

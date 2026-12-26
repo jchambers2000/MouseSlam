@@ -17,5 +17,5 @@ javac --release 25 -encoding UTF-8 -cp "$CP" -d target/direct-classes "${SOURCES
 javac --release 25 -encoding UTF-8 -cp "target/direct-classes:$CP" -d target/direct-test-classes "${TESTS[@]}"
 java -cp "target/direct-classes:target/direct-test-classes:$CP" com.mouseslam.resourcepacks.PackSettingsSmokeTest config.yml
 cp plugin.yml config.yml target/direct-classes/
-jar --create --file target/MouseSlamResourcePacks-1.0.jar -C target/direct-classes .
-sha256sum target/MouseSlamResourcePacks-1.0.jar
+jar --create --file target/MouseSlamResourcePacks-1.1.jar -C target/direct-classes .
+sha256sum target/MouseSlamResourcePacks-1.1.jar
