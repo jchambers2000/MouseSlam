@@ -13,6 +13,22 @@ I built MouseSlam to run a private hard-survival world on a six-core desktop wit
 
 [Deployment and gameplay](docs/deployment.md) · [Custom software](docs/engineering.md) · [Performance and incidents](docs/measurements.md) · [Operations and recovery](docs/operations.md)
 
+## AI-assisted source code
+
+I used AI to generate and refine two Java plugins and a backup utility, then deployed and tested them on the server. These public editions use example settings and omit runtime data.
+
+| Project | Start here | Code worth reviewing |
+|---|---|---|
+| [MouseSlamAI](MouseSlamAI/) | Optional chat, server guide, NPCs and diagnostic summaries | [Queue and consent checks](MouseSlamAI/MouseSlamAI.java) · [Local ledger](MouseSlamAI/Store.java) · [Tests](MouseSlamAI/SmokeTest.java) |
+| [MouseSlamResourcePacks](MouseSlamResourcePacks/) | Five ordered client packs sent on join | [Request validation](MouseSlamResourcePacks/PackSettings.java) · [Event handler](MouseSlamResourcePacks/MouseSlamResourcePacks.java) |
+| [MouseSlamBackup](MouseSlamBackup/) | Standalone Windows backup tool | [VSS orchestration](MouseSlamBackup/Backup.ps1) · [Archive verification](MouseSlamBackup/MouseBackup.java) |
+
+### Build and test
+
+Use a fresh checkout and a JDK 25 installation. From either plugin folder, run `bash build.sh` on Linux or `.\Build.ps1` in Windows PowerShell. The scripts read the pinned dependencies, check SHA-256, compile the named Java files, run offline fixtures and package the descriptor and defaults in `target/`. Keep the original example files for the tests. Configure the installed copies after first launch. Do not copy build dependencies or test classes into the server.
+
+The original deployment recorded 27 AI and 12 resource-pack smoke checks. The public layout and example files were adapted afterward. The publication environment had Java 21, so full Java 25 builds, Paper integration and Windows task scheduling have not been repeated on this edition. Standalone tests covered the redaction policy, rate gate, example pricing, diagnostic summaries and backup estimate. Recheck API model availability, rates and pack permissions before enabling integrations.
+
 ## Architecture
 
 ```mermaid
@@ -47,6 +63,6 @@ The configured 40 slots are a ceiling. The target is 10–20 concurrent players,
 
 ## Scope and attribution
 
-This is a documentation repository. The results come from the operator’s console captures, saved configuration presets, build checks and deployment notes. AI assistance was used for development and documentation. Third-party plugins and datapacks remain their authors’ work. No server distribution, player files, live configuration, API keys, world download or third-party binaries are included.
+This repository combines a deployment case study with the custom source files. The results come from the operator’s console captures, saved configuration presets, build checks and deployment notes. AI assistance was used for development and documentation. Third-party plugins and datapacks remain their authors’ work. No server distribution, player files, live configuration, API keys, world download or third-party binaries are included.
 
 Project references: [Paper](https://papermc.io/) · [Chunky](https://github.com/pop4959/Chunky) · [BlueMap](https://bluemap.bluecolored.de/) · [LuckPerms](https://luckperms.net/) · [spark](https://spark.lucko.me/) · [QuickShop-Hikari](https://quickshop-community.github.io/QuickShop-Hikari-Documents/)
