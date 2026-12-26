@@ -1,0 +1,9 @@
+# Documentation only. Ignore everything except these public documents.
+*
+!/.gitignore
+!/README.md
+!/docs/
+!/docs/deployment.md
+!/docs/engineering.md
+!/docs/measurements.md
+!/docs/operations.md
