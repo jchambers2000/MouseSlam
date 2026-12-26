@@ -1,0 +1,24 @@
+# Start disabled until the compatibility ZIP is hosted at an accessible URL.
+enabled: false
+required: false
+join-delay-ticks: 10
+prompt: 'Welcome to MouseSlam! Download our custom items, keys and boss resources?'
+
+# Listed LOWEST to HIGHEST priority. Compatibility must remain last.
+# Publisher URLs and hashes from Modrinth release metadata.
+packs:
+  - name: true-ending
+    url: 'https://cdn.modrinth.com/data/ZltblCOt/versions/uTOUpxTI/true-ending-dragon-music-v1.zip'
+    sha1: '93aaaacdde99601ad519e1970255e52be8a09b0e'
+  - name: dungeons-and-taverns
+    url: 'https://cdn.modrinth.com/data/tpehi7ww/versions/oEMI4EMf/Dungeons%20and%20Taverns%20v6.2.0.zip'
+    sha1: '43af1cfc269831bf1074b489b109d8096e94c210'
+  - name: withers-wrath
+    url: 'https://cdn.modrinth.com/data/TKB3Ly24/versions/ovDq82QV/WithersWrath1.3.zip'
+    sha1: '70fb317f4c59b31c9a434f8d935272f640be700d'
+  - name: incendium
+    url: 'https://cdn.modrinth.com/data/q9hZRo4d/versions/XRBLdzUN/Incendium_RP_v6.0.0.zip'
+    sha1: 'c11ff8d99619acf16c09d24c2f361b1e3fa98e3d'
+  - name: compatibility
+    url: 'https://example.invalid/MouseSlam_Compatibility_v1.0.zip'
+    sha1: 'REPLACE_WITH_SHA1'
