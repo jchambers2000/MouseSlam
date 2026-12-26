@@ -38,3 +38,6 @@
 !/MouseSlamResourcePacks/config.yml
 !/MouseSlamResourcePacks/dependencies.tsv
 !/MouseSlamResourcePacks/plugin.yml
+
+!/docs/from-the-fog.md
+!/docs/fog_guard.py

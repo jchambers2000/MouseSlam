@@ -8,7 +8,7 @@ I built MouseSlam to run a private hard-survival world on a six-core desktop wit
 |---|---|
 | 16,129 chunks in 187 seconds | The 1,000-block Overworld pilot averaged 86.3 chunks per second. |
 | 3.0 ms median tick, 4.2 ms p95 | One minute of light multiplayer activity during map rendering. |
-| 5 of 5 client packs loaded | A client accepted, downloaded and reported success for each pack in the stack. |
+| 6 of 6 client packs loaded | v1.1 deployment confirmed by the operator, including a standard vanilla client check. The earlier v1.0 result was 5 of 5. |
 | 1,555 files verified in a 172-second snapshot run | ZIP contents matched the source snapshot. Application recovery remains a separate test. |
 
 [Deployment and gameplay](docs/deployment.md) · [Custom software](docs/engineering.md) · [Performance and incidents](docs/measurements.md) · [Operations and recovery](docs/operations.md)
@@ -20,7 +20,7 @@ I used AI to generate and refine two Java plugins and a backup utility, then dep
 | Project | Start here | Code worth reviewing |
 |---|---|---|
 | [MouseSlamAI](MouseSlamAI/) | Optional chat, server guide, NPCs and diagnostic summaries | [Queue and consent checks](MouseSlamAI/MouseSlamAI.java) · [Local ledger](MouseSlamAI/Store.java) · [Tests](MouseSlamAI/SmokeTest.java) |
-| [MouseSlamResourcePacks](MouseSlamResourcePacks/) | Five ordered client packs sent on join | [Request validation](MouseSlamResourcePacks/PackSettings.java) · [Event handler](MouseSlamResourcePacks/MouseSlamResourcePacks.java) |
+| [MouseSlamResourcePacks](MouseSlamResourcePacks/) | Six ordered client packs sent on join (v1.1) | [Request validation](MouseSlamResourcePacks/PackSettings.java) · [Event handler](MouseSlamResourcePacks/MouseSlamResourcePacks.java) |
 | [MouseSlamBackup](MouseSlamBackup/) | Standalone Windows backup tool | [VSS orchestration](MouseSlamBackup/Backup.ps1) · [Archive verification](MouseSlamBackup/MouseBackup.java) |
 
 ### Build and test
@@ -28,6 +28,10 @@ I used AI to generate and refine two Java plugins and a backup utility, then dep
 Use a fresh checkout and a JDK 25 installation. From either plugin folder, run `bash build.sh` on Linux or `.\Build.ps1` in Windows PowerShell. The scripts read the pinned dependencies, check SHA-256, compile the named Java files, run offline fixtures and package the descriptor and defaults in `target/`. Keep the original example files for the tests. Configure the installed copies after first launch. Do not copy build dependencies or test classes into the server.
 
 The original deployment recorded 27 AI and 12 resource-pack smoke checks. The public layout and example files were adapted afterward. The publication environment had Java 21, so full Java 25 builds, Paper integration and Windows task scheduling have not been repeated on this edition. Standalone tests covered the redaction policy, rate gate, example pricing, diagnostic summaries and backup estimate. Recheck API model availability, rates and pack permissions before enabling integrations.
+
+## Latest integration: From The Fog
+
+[Technical integration and vanilla testing](docs/from-the-fog.md) covers Herobrine encounters, the six-pack stack, Fog Guard, EssentialsX command resolution and pending checks. The public source is updated to v1.1; the deployed binary was verified on the target server, but a fresh Java 25 build of the public edition is pending.
 
 ## Architecture
 
