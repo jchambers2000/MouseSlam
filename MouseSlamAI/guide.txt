@@ -1,0 +1,1 @@
+Example survival server. Confirm current rules, commands and map access with staff. Never share private player data. No AI answer grants staff permissions.

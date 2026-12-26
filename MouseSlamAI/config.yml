@@ -1,0 +1,30 @@
+# Restart Paper after editing. Never put an API key here.
+# Historical model and price settings. Check availability and costs before enabling.
+enabled: false
+# Relative to the Paper working directory.
+# Keep stable across server upgrades/restores; use a DIFFERENT directory for isolated test instances.
+state-directory: ../MouseSlamAIState
+models:
+  chat: gpt-6-luna
+  guide: gpt-6-luna
+  npc: gpt-6-luna
+  admin: gpt-6-sol
+  moderation: omni-moderation-latest
+budget:
+  # Estimated local cutoff, USD, calendar month UTC. 25% margin, reserve before sending.
+  # Allowed range > 0 and <= 5; provider's billing remains authoritative.
+  monthly-usd: 5.0
+limits:
+  daily-per-player: 30
+  cooldown-seconds: 15
+  global-per-minute: 30
+  output-tokens: 500
+  admin-output-tokens: 700
+  moderation-cooldown-seconds: 5
+  moderation-global-per-minute: 30
+features:
+  chat: true
+  guide: true
+  npcs: true
+  moderation: false
+  admin-analysis: true

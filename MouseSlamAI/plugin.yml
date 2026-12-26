@@ -1,0 +1,34 @@
+name: MouseSlamAI
+version: '1.0'
+main: com.mouseslam.ai.MouseSlamAI
+api-version: '26.4.1'
+description: Opt-in AI assistance, guide, NPCs, moderation and diagnostics
+softdepend: [LuckPerms]
+commands:
+  ai:
+    description: AI assistant and privacy controls
+    usage: /ai privacy
+  guide:
+    description: Opt-in MouseSlam server guide
+    usage: /guide <question>
+  npc:
+    description: MouseSlam AI NPCs
+    usage: /npc list
+  aiadmin:
+    description: AI staff tools
+    usage: /aiadmin usage
+permissions:
+  mouseslamai.consent:
+    default: true
+  mouseslamai.chat:
+    default: op
+  mouseslamai.guide:
+    default: op
+  mouseslamai.npc:
+    default: op
+  mouseslamai.npc.manage:
+    default: op
+  mouseslamai.admin:
+    default: op
+  mouseslamai.moderation.review:
+    default: op
