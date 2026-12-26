@@ -23,8 +23,8 @@ spark tps
 aiadmin usage
 ```
 
-- Compare versions and startup errors with the last working deployment. Check that the true-ending override follows its base pack.
-- Join with a clean client. Confirm all five pack statuses and look at representative items in game.
+- Compare versions and startup errors with the last working deployment. Check that the true-ending override and Fog Guard follow their respective base packs.
+- Join with a clean client. Confirm all six pack statuses and look at representative items in game.
 - Test teleports and an inexpensive shop transaction with a member account. Confirm that AI consent can be withdrawn.
 - Verify the map in each dimension. Review storage and recent backup timestamps.
 

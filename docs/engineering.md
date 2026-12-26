@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [Deployment](deployment.md) · [Measurements](measurements.md) · [Operations](operations.md)
 
-## One resource-pack request, five identifiable results
+## One resource-pack request, six identifiable results
 
-The server needed custom item models and encounter assets without asking every friend to manage five ZIP files. MouseSlamResourcePacks uses Paper’s public event interfaces and Adventure resource-pack requests. The join handler schedules a send after ten ticks and checks that the player is still online. Acceptance is optional.
+The server needed custom item models and encounter assets without asking every friend to manage ZIP files. MouseSlamResourcePacks uses Paper’s public event interfaces and Adventure resource-pack requests. The join handler schedules a send after ten ticks and checks that the player is still online. Acceptance is optional.
 
 | Priority, low to high | Client assets | Integration detail |
 |---:|---|---|
@@ -12,11 +12,12 @@ The server needed custom item models and encounter assets without asking every f
 | 2 | Dungeons and Taverns | Same archive as the datapack, used by both sides |
 | 3 | Wither’s Wrath | Client and server version labels differ |
 | 4 | Incendium | Dedicated companion resource pack |
-| 5 | MouseSlam compatibility overlay | Wins conflicts with earlier resources |
+| 5 | From The Fog | Same publisher archive as the server datapack |
+| 6 | MouseSlam compatibility overlay | Wins conflicts with earlier resources |
 
 The configuration parser checks the SHA-1 format and derives a stable UUID from each pack name and digest. Changing the file and digest changes its identity. A UUID-to-name map turns client events into readable status records. The request replaces the existing server pack stack, so a second plugin sending a replacement request could displace it.
 
-The test client returned five acceptances, five downloads and five successful loads. This isolated delivery from visual correctness. A final in-game check should equip representative items and trigger encounter effects. The game’s SHA-1 field identifies expected content. Pack origin and redistribution permission require separate review.
+The initial v1.0 client returned five acceptances, downloads and successful loads. The v1.1 rollout added From The Fog, and the operator confirmed six successful loads and vanilla client testing. See [integration and evidence](from-the-fog.md). This isolated delivery from visual correctness. A final in-game check should equip representative items and trigger encounter effects. The game’s SHA-1 field identifies expected content. Pack origin and redistribution permission require separate review.
 
 ## MouseSlamAI request lifecycle
 

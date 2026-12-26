@@ -33,7 +33,7 @@ The recorded build ran on Temurin 25.0.5.1+2. Survival was set to hard, with PvP
 
 All squares were centered on the origin. The selected area controls generation work. No gameplay border was imposed. Exact chunk counts depend on how the selection intersects chunk edges.
 
-The server reported 14 enabled packs including vanilla and Paper. The other nine file packs alongside the terrain set were:
+Before the Fog integration the server reported 14 enabled packs including vanilla and Paper. The nine additional file packs alongside the terrain set were:
 
 | Pack | Recorded version | Purpose |
 |---|---|---|
@@ -46,6 +46,10 @@ The server reported 14 enabled packs including vanilla and Paper. The other nine
 | Advancements+ | 1.7.4 | Additional progression goals |
 | Alex’s Mob Heads | 1.0.3 | Collectible drops |
 | Death Coordinates | 1.0 for MC26.x | Death location assistance |
+| From The Fog | 1.11.4 for 26.4 | Herobrine encounters (later addition) |
+| MouseSlam Fog Guard | Local override | Keeps the existing block modification gamerule (later addition) |
+
+The final inventory reported 16 enabled packs. See [From The Fog integration](from-the-fog.md) for the exact integration and checks.
 
 The version labels identify the files in this deployment. Startup success alone cannot establish that every structure, reward or boss phase works correctly.
 
@@ -64,7 +68,7 @@ The version labels identify the files in this deployment. Startup success alone 
 | Chunky | 1.5.123 | Pregeneration |
 | ChunkyBorder | 1.2.89 | Loaded during setup with no saved borders |
 | BlueMap | 5.31 | Three web maps and a background renderer |
-| MouseSlamResourcePacks | 1.0 | Ordered optional client packs |
+| MouseSlamResourcePacks | 1.1 | Six ordered client packs, optional at recorded startup |
 | MouseSlamAI | 1.0 | Assistance, NPC interaction and diagnostics |
 
 Paper supplied spark. I used EssentialsX for random travel and a separate backup worker instead of adding overlapping plugins.
