@@ -21,7 +21,7 @@ The [example configuration](../MouseSlamResourcePacks/config.yml) supplies publi
 
 Inspection of the exact upstream ZIP (SHA-1 `798dc63d31148ee2ad60f4fe87112fe059024e0e`) revealed that its reload function sets `max_block_modifications` to 999999999, globally raising the per-command block modification limit. The local guard replaces just that assignment with a comment; it preserves the rest of the reload behavior and does not change the rule back retroactively. This is a narrow configuration safeguard, not a blanket performance fix or security sandbox. A lower limit can prevent some large fill effects.
 
-The deployed guard contains an adapted upstream function. Instead of publishing it or the original ZIP, the repository supplies [a local generator](fog_guard.py) which checks the original archive's exact SHA-1, applies the single-line change and carries through its license and attribution. Requires Python 3. Run outside the server with the original publisher ZIP:
+The deployed guard contains adapted upstream functions. Instead of publishing it or the original ZIP, the repository supplies [a local generator](fog_guard.py) which checks the original archive's exact SHA-1, applies the gamerule safeguard and V2 raycasting fixes and carries through its license and attribution. Requires Python 3. Run outside the server with the original publisher ZIP:
 
 ```text
 python fog_guard.py From-The-Fog-Data-Resource-Pack-26.4-v1.11.4.zip MouseSlam-Fog-Guard.zip
@@ -64,4 +64,12 @@ The `tp`, `teleport` and `return` entries were intended to restore vanilla comma
 
 ## Attribution
 
-From The Fog is by Lunar Eclipse Studios; the reviewed upstream archive and local guard identify CC BY-NC-SA 4.0. See [the publisher release](https://modrinth.com/datapack/from-the-fog/version/cYef6IaH) and [license](https://creativecommons.org/licenses/by-nc-sa/4.0/). The local generator produces a modified function from the user's own authorized copy; the generated archive carries the original license and notice. No upstream functions, models, textures, audio, JARs, private overlay archive or production settings are committed.
+From The Fog is by Lunar Eclipse Studios; the reviewed upstream archive and local guard identify CC BY-NC-SA 4.0. See [the publisher release](https://modrinth.com/datapack/from-the-fog/version/cYef6IaH) and [license](https://creativecommons.org/licenses/by-nc-sa/4.0/). The local generator produces modified functions from the user's own authorized copy; the generated archive carries the original license and notice. No upstream functions, models, textures, audio, JARs, private overlay archive or production settings are committed.
+
+## Fog Guard V2 - December 26, 2026
+
+The local Fog Guard V2 generator verifies the original publisher archive's SHA-1, preserves the gamerule safeguard, and patches three raycasting-related functions, including one new storage helper. The workaround avoids problematic return commands in advancement-triggered execution without granting additional permissions to players.
+
+The operator confirmed that torch and door placement errors were resolved. All four generated functions were subsequently compared against the deployed guard and matched, ignoring line-ending differences. The underlying Paper command-routing behavior has not been independently confirmed at source-code level.
+
+See [Changelog](changelog.md) for the December 26 compatibility update.

@@ -70,3 +70,7 @@ The configured 40 slots are a ceiling. The target is 10–20 concurrent players,
 This repository combines a deployment case study with the custom source files. The results come from the operator’s console captures, saved configuration presets, build checks and deployment notes. AI assistance was used for development and documentation. Third-party plugins and datapacks remain their authors’ work. No server distribution, player files, live configuration, API keys, world download or third-party binaries are included.
 
 Project references: [Paper](https://papermc.io/) · [Chunky](https://github.com/pop4959/Chunky) · [BlueMap](https://bluemap.bluecolored.de/) · [LuckPerms](https://luckperms.net/) · [spark](https://spark.lucko.me/) · [QuickShop-Hikari](https://quickshop-community.github.io/QuickShop-Hikari-Documents/)
+
+## Recent Updates
+
+See the [MouseSlam Changelog](docs/changelog.md) for compatibility fixes and validation results.

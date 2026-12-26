@@ -20,3 +20,21 @@ See [From The Fog integration](../docs/from-the-fog.md) for the sixth pack, serv
 The deployed 1.1 archive was assembled from the Java 25 v1.0 listener with two count strings changed and PackSettings compiled with Java 21 against local API signature fixtures. External call descriptors were checked against the earlier Paper build; no fixtures were bundled. An offline fixture checked order, stable IDs, optional acceptance, delay, overlay priority and rejection of the old five-pack config. The operator's Windows startup log on December 25, 2026 confirms v1.1 enabled on build 90, with six packs and optional acceptance. The operator subsequently confirmed successful loads and a vanilla launcher check. That is evidence for the deployed binary, not a new compilation of this public edition. A complete Java 25 build using the pinned dependencies and the adapted public smoke test is still pending. Mandatory-mode decline/failure and each individual item/encounter effect remain unverified.
 
 The public Java runtime source is taken from the recovered 1.1 source archive; build scripts are adapted to the repository's existing flat layout. The private overlay digest and URL are excluded; only publisher links and their expected hashes are retained. Do not redistribute the original overlay or third-party assets without permission.
+
+## Compatibility Overlay V2
+
+Incendium 6.0.0 contains an incorrect fallback model for ordinary gold ingots. The fallback references the netherite scrap model instead of the gold ingot model.
+
+The [compatibility overlay generator](../docs/compatibility_overlay.py) corrects this reference while preserving custom model dispatch and existing overlay contents.
+
+Usage:
+
+```text
+python docs/compatibility_overlay.py Incendium_RP_v6.0.0.zip MouseSlam_Compatibility_v1.0.zip MouseSlam_Compatibility_v2.0.zip
+```
+
+Host the generated archive using an authorized resource pack hosting service and configure its actual URL and SHA-1. Keep the compatibility overlay last in the resource pack stack.
+
+Archive content validation passed on December 26, 2026. In-game gold ingot verification remains pending.
+
+See the [Changelog](../docs/changelog.md) for additional details.
