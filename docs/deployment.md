@@ -82,3 +82,9 @@ A new economy account starts with 100 units. Shops cost 10 to open, with a defau
 Graves preserve a route back to lost gear. The preset restricts access to the owner with a staff exception, keeps half the XP and drops remaining items after an hour. Death Coordinates supplies the location. A separate teleport-on-death permission would undermine that recovery loop.
 
 AuraSkills reduces fighting and archery progression from spawners to one quarter of the normal rate. Dungeon spawners are affected too. That is a balance decision worth revisiting after real gameplay.
+
+## December 27 deployment follow-up
+
+[Sentinel deployment, current AI/AFK configuration and remaining compatibility checks](deployment-2026-12-27.md).
+The newer selected configuration values in this follow-up supersede earlier
+deployment observations, not the conservative defaults in the source repository.

@@ -1,0 +1,51 @@
+# No network services. Restart Paper after editing. All times include offset.
+timezone: America/Chicago
+retention-days: 90
+queue-capacity: 8192
+monitor:
+  commands: true
+  console-commands: true
+  gamemode: true
+  teleport: true
+  potion-effects: true
+  permissions: true
+  creative-inventory: true
+  blocks: true
+  containers: true
+  explosions: true
+  animal-deaths: true
+  sessions: true
+  # Changes are detected for ONLINE players, every five seconds.
+  # Commands affecting offline players/groups are logged as attempts.
+  watched-permissions:
+    - minecraft.command.gamemode
+    - minecraft.command.give
+    - minecraft.command.op
+    - minecraft.command.deop
+    - minecraft.command.teleport
+    - minecraft.command.effect
+    - essentials.gamemode
+    - essentials.gamemode.creative
+    - essentials.give
+    - essentials.item
+    - essentials.fly
+    - essentials.tp
+    - luckperms.*
+    - luckperms.user.permission.set
+    - luckperms.user.parent.set
+    - luckperms.group.permission.set
+    - mouseslamsentinel.admin
+    - mouseslamsentinel.alerts
+thresholds:
+  # Each threshold fires once in a per-player 60-second detection window.
+  blocks-broken-per-minute: 100
+  estimated-items-withdrawn-per-minute: 256
+  gamemode-changes-per-minute: 3
+  creative-slot-changes-per-minute: 12
+alerts:
+  file-minimum: MEDIUM
+  console-minimum: HIGH
+  live-minimum: HIGH
+  live-cooldown-seconds: 30
+  # Always saves all qualifying alerts; only live/console repetitions are throttled.
+  join-briefing: true

@@ -29,3 +29,16 @@
 - No original datapacks removed or modified.
 - No additional Java plugin changes required.
 - Private production configuration and third-party archives remain excluded from Git.
+
+## 2026-12-27 — Sentinel 1.0 and operational configuration
+
+- Added the deployed MouseSlamSentinel 1.0 source, build scripts, default
+  configuration, smoke test and operational guide. Documented observed live
+  alerting, local logging, review state and queue health.
+- Recorded the confirmed high-usage AI configuration and AFK settings,
+  without replacing conservative public AI defaults or publishing private
+  server files.
+- Recorded unresolved From The Fog missing-texture and Distant Horizons
+  compatibility follow-ups without manufacturing a fix.
+- Preserved existing resource-pack, backup and gameplay implementation.
+- See [deployment update](deployment-2026-12-27.md) for evidence and limitations.

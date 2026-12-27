@@ -44,3 +44,34 @@
 
 !/docs/changelog.md
 !/docs/compatibility_overlay.py
+
+# Sentinel v1.0: reviewed source, configuration and docs only.
+!/docs/deployment-2026-12-27.md
+!/MouseSlamSentinel/
+!/MouseSlamSentinel/src/
+!/MouseSlamSentinel/src/main/
+!/MouseSlamSentinel/src/main/java/
+!/MouseSlamSentinel/src/main/java/com/
+!/MouseSlamSentinel/src/main/java/com/mouseslam/
+!/MouseSlamSentinel/src/main/java/com/mouseslam/sentinel/
+!/MouseSlamSentinel/src/main/resources/
+!/MouseSlamSentinel/src/test/
+!/MouseSlamSentinel/src/test/java/
+!/MouseSlamSentinel/src/test/java/com/
+!/MouseSlamSentinel/src/test/java/com/mouseslam/
+!/MouseSlamSentinel/src/test/java/com/mouseslam/sentinel/
+!/MouseSlamSentinel/.gitignore
+!/MouseSlamSentinel/Build.ps1
+!/MouseSlamSentinel/README.md
+!/MouseSlamSentinel/build.sh
+!/MouseSlamSentinel/dependencies.tsv
+!/MouseSlamSentinel/pom.xml
+!/MouseSlamSentinel/src/main/java/com/mouseslam/sentinel/AuditEvent.java
+!/MouseSlamSentinel/src/main/java/com/mouseslam/sentinel/AuditStore.java
+!/MouseSlamSentinel/src/main/java/com/mouseslam/sentinel/CommandAudit.java
+!/MouseSlamSentinel/src/main/java/com/mouseslam/sentinel/SentinelPlugin.java
+!/MouseSlamSentinel/src/main/java/com/mouseslam/sentinel/WindowCounter.java
+!/MouseSlamSentinel/src/main/resources/config.yml
+!/MouseSlamSentinel/src/main/resources/plugin.yml
+!/MouseSlamSentinel/src/test/java/com/mouseslam/sentinel/SmokeTest.java
+!/MouseSlamSentinel/verification.txt

@@ -1,0 +1,10 @@
+MouseSlamSentinel 1.0, December 27 2026
+43 offline smoke checks passed in the original delivery and after replacing
+example test player names. These checks cover Java-only logic, not Bukkit.
+The operator's in-game screenshots confirmed the runtime behaviors in
+docs/deployment-2026-12-27.md. One status capture: 171 saved, 0 queued,
+0 dropped, 0 write/cleanup failures; 90-day retention.
+The full compiler transcript, installed JAR hash, isolated-server test,
+production load benchmark, full inventory/grief coverage and Windows
+restart persistence checks are not established by those screenshots.
+No player names, raw logs or incident coordinates are published.

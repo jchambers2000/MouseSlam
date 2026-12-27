@@ -1,0 +1,16 @@
+name: MouseSlamSentinel
+version: '1.0'
+main: com.mouseslam.sentinel.SentinelPlugin
+api-version: '26.4.1'
+description: Local Minecraft security auditing and alerts
+commands:
+  sentinel:
+    description: Inspect local security alerts and audit health
+    usage: /sentinel help
+permissions:
+  mouseslamsentinel.admin:
+    description: Read security logs and manage personal acknowledgements
+    default: false
+  mouseslamsentinel.alerts:
+    description: Receive live security notifications and join briefings
+    default: false

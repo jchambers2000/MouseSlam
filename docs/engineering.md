@@ -88,3 +88,15 @@ The recorded Java 25 build targeted the Paper 26.4.1 build 90 API. The project v
 PowerShell coordinates Volume Shadow Copy Service (VSS) and scheduling. A Java worker acquires a destination lock, walks the selected tree, calculates source hashes while writing a temporary ZIP and reads the archive back. The file count and each SHA-256 value must agree before the archive receives its final name. Rotation happens afterward. This order keeps an older verified backup available when the new write fails.
 
 [Recovery procedure and known gaps](operations.md)
+
+## MouseSlamSentinel 1.0: local evidence collection
+
+Paper events and command observations feed a bounded I/O queue. The
+worker writes per-category logs and a parallel alert archive, processes
+queries and rotates old daily files. Staff notifications remain inside
+Minecraft and the Paper console. Review cursors are local per reviewer.
+See [source and evidence model](../MouseSlamSentinel/README.md) for the
+distinction between command attempts, accepted events, sampled state
+changes and container estimates.
+
+[Recorded runtime verification and open checks](deployment-2026-12-27.md).

@@ -74,3 +74,20 @@ Project references: [Paper](https://papermc.io/) · [Chunky](https://github.com/
 ## Recent Updates
 
 See the [MouseSlam Changelog](docs/changelog.md) for compatibility fixes and validation results.
+
+## Local security monitoring: Sentinel
+
+[MouseSlamSentinel v1.0](MouseSlamSentinel/) is a fourth custom project:
+a local-only Paper audit and notification plugin. It observes privileged
+command attempts separately from gameplay event records, writes daily
+categorized files through a bounded worker, and offers private staff
+alerts and retained-log investigations. No database, remote telemetry or
+automatic punishments are required.
+
+The deployment smoke check showed 171 saved events with zero dropped
+tasks, zero queued tasks and zero write/cleanup failures in one snapshot.
+Login briefings, command/game-mode detection, a sampled permission change,
+acknowledgement and synthetic alert retrieval were observed. Comprehensive
+gameplay coverage and load impact remain open.
+
+[December 27 deployment update and verification boundaries](docs/deployment-2026-12-27.md)

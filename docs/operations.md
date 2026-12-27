@@ -69,3 +69,16 @@ The first snapshot was extracted into a separate directory for inspection. The u
 - Review public map exposure and the Windows account used to launch Paper.
 - Verify the requested global moderation disablement after restart and refresh the local AI guide after server changes.
 - Complete the multiplayer load test and custom boss regression checks.
+
+## Security review (Sentinel 1.0)
+
+Use the [Sentinel guide](../MouseSlamSentinel/README.md) for authorized
+in-game review and local audit files. Check `/sentinel status` after a normal
+restart; the queue should drain and dropped-task/write-failure counters
+should remain zero. Test with a clearly marked synthetic alert. Preserve
+the private logs and review cursors during backup and upgrade. Alert
+counts are evidence records, not counts of proven incidents.
+
+For the confirmed current AI and AFK settings, see the
+[December 27 deployment update](deployment-2026-12-27.md). The high-usage AI
+values require a runtime validation check before relying on them.
